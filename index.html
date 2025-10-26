@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AIプログラミング学習コミュニティ | はじめてでも実務力</title>
+    <meta name="description" content="AI時代に通用するプログラミングと実務力をコミュニティで学ぶ。プロによるメンタリング、実案件型カリキュラム、仲間との学習で最短成長。" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0b0f1a;
+        --bg-soft: #111628;
+        --card: #131a2f;
+        --text: #e6edf7;
+        --muted: #aab7d4;
+        --brand: #6aa6ff;
+        --brand-2: #7ef0d4;
+        --accent: #ffd166;
+        --danger: #ff6b6b;
+        --ring: 0 0 0 3px rgba(106,166,255,.25);
+        --radius: 14px;
+        --shadow: 0 10px 30px rgba(0,0,0,.35);
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        font-family: Inter, "Noto Sans JP", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--text);
+        background: radial-gradient(1200px 600px at 80% -10%, rgba(122,191,255,.15), transparent 60%),
+                    radial-gradient(900px 500px at -10% 10%, rgba(126,240,212,.12), transparent 60%),
+                    var(--bg);
+        line-height: 1.7;
+      }
+      a { color: inherit; text-decoration: none; }
+      img { max-width: 100%; height: auto; }
+      .container { width: min(1120px, 92%); margin: 0 auto; }
+
+      /* Header */
+      header {
+        position: sticky; top: 0; z-index: 50;
+        backdrop-filter: blur(10px);
+        background: linear-gradient(to bottom, rgba(11,15,26,.9), rgba(11,15,26,.5) 60%, transparent);
+        border-bottom: 1px solid rgba(255,255,255,.06);
+      }
+      .nav { display:flex; align-items:center; justify-content:space-between; padding: 14px 0; }
+      .logo { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px; }
+      .logo-mark { width:28px; height:28px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); border-radius:7px; box-shadow: 0 6px 20px rgba(106,166,255,.35); }
+      .nav-cta { display:flex; gap:10px; }
+      .btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; padding:12px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.08); color: var(--text); background: #0f1528; transition: .2s ease; box-shadow: inset 0 -1px rgba(255,255,255,.04); }
+      .btn:hover { transform: translateY(-1px); border-color: rgba(255,255,255,.16); }
+      .btn.primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:#0b1020; font-weight:700; box-shadow: 0 10px 28px rgba(106,166,255,.35); border: none; }
+      .btn.primary:hover { filter: brightness(1.05); }
+
+      /* Hero */
+      .hero { padding: 68px 0 36px; }
+      .hero-inner { display:grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
+      .eyebrow { display:inline-block; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color: var(--brand-2); background: rgba(126,240,212,.08); border:1px solid rgba(126,240,212,.25); padding:6px 10px; border-radius:999px; }
+      h1 { font-size: clamp(28px, 4.4vw, 46px); line-height:1.2; margin: 16px 0 12px; letter-spacing:.2px; }
+      .lead { color: var(--muted); font-size: clamp(15px, 2vw, 18px); }
+      .hero-cta { display:flex; gap:12px; margin-top: 18px; flex-wrap: wrap; }
+      .hero-card { background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 16px; display:grid; grid-template-columns: 1fr 1fr; gap: 12px; box-shadow: var(--shadow); }
+      .metric { background: var(--card); border:1px solid rgba(255,255,255,.06); border-radius: 12px; padding: 14px; }
+      .metric b { display:block; font-size: 22px; }
+      .metric small { color: var(--muted); }
+      .screen {
+        aspect-ratio: 16/10; border-radius: 14px; background: radial-gradient(400px 180px at 80% 10%, rgba(106,166,255,.35), rgba(106,166,255,.06) 60%), #0f1426; border:1px solid rgba(255,255,255,.08);
+        position: relative; overflow: hidden; box-shadow: var(--shadow);
+      }
+      .screen pre {
+        position:absolute; inset:12px; margin:0; padding:16px; background: #0a0f20; border-radius: 10px; border:1px solid rgba(255,255,255,.06); color:#e4f1ff; font: 500 12px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+        overflow:auto; max-height: calc(100% - 24px);
+      }
+
+      /* Sections */
+      section { padding: 52px 0; }
+      .section-title { font-size: 24px; margin: 0 0 8px; }
+      .section-lead { color: var(--muted); margin: 0 0 18px; }
+      .grid { display:grid; gap:14px; }
+      .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .card { background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+      .card h3 { margin: 0 0 6px; font-size: 18px; }
+      .card p { margin: 0; color: var(--muted); }
+
+      /* Curriculum bullets */
+      .list { display:grid; gap:10px; margin: 8px 0 0; padding:0; list-style:none; }
+      .list li { display:flex; gap:10px; align-items:flex-start; }
+      .check { width:18px; height:18px; border-radius:5px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); margin-top: 2px; }
+
+      /* Pricing */
+      .price { font-size: 36px; font-weight: 800; letter-spacing: .5px; }
+      .price small { color: var(--muted); font-weight: 600; font-size: 12px; }
+      .note { color: var(--muted); font-size: 13px; }
+
+      /* FAQ */
+      details { background: #0f1528; border:1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 14px 16px; }
+      details + details { margin-top: 10px; }
+      summary { cursor:pointer; font-weight: 600; }
+      details[open] { border-color: rgba(126,240,212,.3); box-shadow: var(--ring); }
+
+      /* Footer */
+      footer { padding: 36px 0 60px; color: var(--muted); font-size: 13px; border-top: 1px solid rgba(255,255,255,.06); }
+
+      /* Responsive */
+      @media (max-width: 920px) {
+        .hero-inner { grid-template-columns: 1fr; }
+        .hero { padding-top: 36px; }
+      }
+      @media (max-width: 720px) {
+        .grid.cols-3 { grid-template-columns: 1fr; }
+        .grid.cols-2 { grid-template-columns: 1fr; }
+        .hero-card { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header role="banner">
+      <div class="container nav" aria-label="サイトナビゲーション">
+        <a class="logo" href="#" aria-label="トップへ">
+          <span class="logo-mark" aria-hidden="true"></span>
+          <span>AIプログラミング学習コミュニティ</span>
+        </a>
+        <nav class="nav-cta" aria-label="主要アクション">
+          <a class="btn" href="#curriculum">学習内容</a>
+          <a class="btn" href="#pricing">料金</a>
+          <a class="btn primary" href="#join">無料相談を予約</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="container" role="main">
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-inner">
+          <div>
+            <span class="eyebrow">AI時代の実務力を最短で</span>
+            <h1 id="hero-title">AI×プログラミングを、仲間と、実案件で学ぶ</h1>
+            <p class="lead">設計から実装、AI活用、運用まで。プロのメンタリングとコミュニティの並走で、未経験からでも“使えるスキル”を獲得します。</p>
+            <div class="hero-cta">
+              <a class="btn primary" href="#join" aria-label="無料相談を予約する">無料相談を予約</a>
+              <a class="btn" href="#curriculum">カリキュラムを見る</a>
+            </div>
+            <div class="hero-card" aria-label="ハイライト指標">
+              <div class="metric" aria-live="polite">
+                <b>週3〜5h</b>
+                <small>無理なく続く学習設計</small>
+              </div>
+              <div class="metric">
+                <b>実案件型</b>
+                <small>アウトプット中心で定着</small>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="screen" role="img" aria-label="AI補助でコードを書くイメージ">
+              <pre><code>// Python × LLM でデータ整形
+from pydantic import BaseModel
+from typing import List
+
+class Item(BaseModel):
+    name: str
+    price: float
+
+def summarize(items: List[Item]) -> dict:
+    total = sum(i.price for i in items)
+    return {"count": len(items), "total": round(total, 2)}
+
+items = [Item(name="GPU", price=199.9), Item(name="Book", price=19.8)]
+print(summarize(items))
+</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section aria-labelledby="features-title">
+        <h2 id="features-title" class="section-title">選ばれる3つの理由</h2>
+        <p class="section-lead">AIを前提に、現場で通用する学びを設計。</p>
+        <div class="grid cols-3">
+          <article class="card" aria-label="実案件型カリキュラム">
+            <h3>実案件型カリキュラム</h3>
+            <p>要件定義からレビューまでを通しで体験。AIを活用した仕様策定・テストも学習します。</p>
+          </article>
+          <article class="card" aria-label="プロの並走メンタリング">
+            <h3>プロの並走メンタリング</h3>
+            <p>週次のコードレビューと個別壁打ちで、つまずきを即解消。習熟度に応じて課題を最適化。</p>
+          </article>
+          <article class="card" aria-label="コミュニティ学習">
+            <h3>コミュニティ学習</h3>
+            <p>同じ目標の仲間と協働。ハッカソンやLTでアウトプットの質と量を高めます。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Curriculum -->
+      <section id="curriculum" aria-labelledby="curriculum-title">
+        <h2 id="curriculum-title" class="section-title">学習内容</h2>
+        <p class="section-lead">基礎から実践まで、AI活用を中心に段階的に習得。</p>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>基礎と環境構築</h3>
+            <ul class="list" aria-label="基礎学習トピック">
+              <li><span class="check" aria-hidden="true"></span><span>Python/TypeScriptの基礎、Git/GitHub運用</span></li>
+              <li><span class="check" aria-hidden="true"></span><span>LLMのプロンプト設計と評価</span></li>
+              <li><span class="check" aria-hidden="true"></span><span>テスト自動化・静的解析・CIの導入</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>実践とAI活用</h3>
+            <ul class="list" aria-label="実践学習トピック">
+              <li><span class="check" aria-hidden="true"></span><span>API設計、DB設計、認証・認可</span></li>
+              <li><span class="check" aria-hidden="true"></span><span>RAG/エージェントで業務自動化</span></li>
+              <li><span class="check" aria-hidden="true"></span><span>クラウドデプロイと監視運用</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section id="pricing" aria-labelledby="pricing-title">
+        <h2 id="pricing-title" class="section-title">料金</h2>
+        <p class="section-lead">まずは無料相談で最適プランをご提案。</p>
+        <div class="grid cols-2">
+          <div class="card" aria-label="スタンダードプラン">
+            <h3>スタンダード</h3>
+            <p class="price">¥19,800<span style="font-size:16px">/月</span> <small>税込</small></p>
+            <ul class="list">
+              <li><span class="check"></span><span>週次メンタリング（30分）</span></li>
+              <li><span class="check"></span><span>コードレビュー無制限</span></li>
+              <li><span class="check"></span><span>コミュニティイベント参加</span></li>
+            </ul>
+          </div>
+          <div class="card" aria-label="プロプラン">
+            <h3>プロ</h3>
+            <p class="price">¥39,800<span style="font-size:16px">/月</span> <small>税込</small></p>
+            <ul class="list">
+              <li><span class="check"></span><span>個別壁打ち（無制限テキスト）</span></li>
+              <li><span class="check"></span><span>実案件サポート・面談</span></li>
+              <li><span class="check"></span><span>チーム開発優先参加</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">価格は予告なく変更となる場合があります。</p>
+      </section>
+
+      <!-- FAQ -->
+      <section aria-labelledby="faq-title">
+        <h2 id="faq-title" class="section-title">よくある質問</h2>
+        <details>
+          <summary>未経験でも参加できますか？</summary>
+          <div>はい。基礎から着実に習得できる段階設計です。個々の背景に合わせて課題を最適化します。</div>
+        </details>
+        <details>
+          <summary>学習時間はどのくらい必要ですか？</summary>
+          <div>週3〜5時間から無理なく継続できるカリキュラムです。目標や余力に合わせて強度を調整します。</div>
+        </details>
+        <details>
+          <summary>どんな技術スタックを学びますか？</summary>
+          <div>Python/TypeScriptを軸に、LLM、RAG、クラウド、CI/CD、テスト自動化など現場で使う実践技術を扱います。</div>
+        </details>
+      </section>
+
+      <!-- CTA -->
+      <section id="join" aria-labelledby="cta-title">
+        <h2 id="cta-title" class="section-title">まずは無料相談から</h2>
+        <p class="section-lead">ゴールとレベル感に合わせて最短ルートをご提案します。</p>
+        <div class="card" role="form" aria-label="無料相談フォーム">
+          <form onsubmit="event.preventDefault(); alert('ありがとうございます！担当よりご連絡します。');">
+            <div style="display:grid; gap:10px; grid-template-columns: repeat(2,1fr);">
+              <label>
+                <span>お名前</span>
+                <input required name="name" type="text" placeholder="山田 太郎" style="width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#0b1020;color:var(--text)" />
+              </label>
+              <label>
+                <span>メールアドレス</span>
+                <input required name="email" type="email" placeholder="taro@example.com" style="width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#0b1020;color:var(--text)" />
+              </label>
+            </div>
+            <label style="display:block; margin-top:10px;">
+              <span>ご相談内容</span>
+              <textarea name="message" rows="4" placeholder="現状の課題や目標をお書きください" style="width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#0b1020;color:var(--text)"></textarea>
+            </label>
+            <div style="display:flex; gap:10px; align-items:center; margin-top:12px;">
+              <button class="btn primary" type="submit">無料相談を予約</button>
+              <span class="note">24時間以内にご連絡します</span>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer role="contentinfo">
+      <div class="container">
+        <div>© 2025 AIプログラミング学習コミュニティ</div>
+      </div>
+    </footer>
+  </body>
+</html>
+
